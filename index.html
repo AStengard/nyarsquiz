@@ -1444,7 +1444,7 @@
         },
         {
           id: 8, stage: 1, badge: "Musikfråga", badgeType: "music", pointsText: "3 poäng",
-          title: "Eurovision Song Contest",
+          title: "Vinnare Eurovision Song Contest",
           fields: [
             { key: "a", label: "1. Vad heter låten?", type: "text" },
             { key: "b", label: "2. Vad heter artisten?", type: "text" },
@@ -1457,118 +1457,17 @@
           ]
         },
         {
-          id: 9, stage: 1, badge: "Rymden", badgeType: "", pointsText: "1 poäng",
-          title: "Rymdhistorik i april",
-          desc: "För första gången på över 50 år rundade människor månen i rymdfarkosten Orion och slog avståndsrekordet från jorden. Vad hette NASA-uppdraget?",
-          fields: [
-            { key: "a", label: "NASA-uppdragets namn", type: "text" }
-          ],
-          gradeItems: [
-            { key: "a", label: "NASA-uppdraget", fieldKeys: ["a"], pts: 1 }
-          ]
-        },
-        {
-          id: 10, stage: 1, badge: "Bildfråga", badgeType: "image", pointsText: "3 poäng",
-          title: "Måsney+",
-          desc: "Vilka tre filmer föreställer bilderna på skärmen?",
-          fields: [
-            { key: "a", label: "Bild 1", type: "text" },
-            { key: "b", label: "Bild 2", type: "text" },
-            { key: "c", label: "Bild 3", type: "text" }
-          ],
-          gradeItems: [
-            { key: "a", label: "Bild 1", fieldKeys: ["a"], pts: 1 },
-            { key: "b", label: "Bild 2", fieldKeys: ["b"], pts: 1 },
-            { key: "c", label: "Bild 3", fieldKeys: ["c"], pts: 1 }
-          ]
-        },
-
-        // --- ETAPP 2 (11–20) ---
-        {
-          id: 11, stage: 2, badge: "Musikfråga", badgeType: "music", pointsText: "3 poäng + 1 bonuspoäng",
-          title: "Sveriges mest spelade låt",
-          desc: "Låten blev Sveriges mest spelade på Spotify 2026.",
-          fields: [
-            { key: "a", label: "1. Vad heter artisten?", type: "text" },
-            { key: "b", label: "2. Vad heter låten?", type: "text" },
-            { key: "c", label: "3. Vad heter hennes nya samarbete med PinkPantheress som exploderade efter vinter-OS?", type: "text" },
-            { key: "bonus", label: "Bonuspoäng: Vi kan dansen till den spelade låten!", type: "checkbox" }
-          ],
-          gradeItems: [
-            { key: "a", label: "1. Artisten", fieldKeys: ["a"], pts: 1 },
-            { key: "b", label: "2. Låten", fieldKeys: ["b"], pts: 1 },
-            { key: "c", label: "3. Samarbete med PinkPantheress", fieldKeys: ["c"], pts: 1 },
-            { key: "bonus", label: "Bonus: Kan dansen", fieldKeys: ["bonus"], pts: 1, isBonus: true }
-          ]
-        },
-        {
-          id: 12, stage: 2, badge: "Sport", badgeType: "", pointsText: "2 poäng",
-          title: "Fotbolls-VM 2026",
-          desc: "Herrarnas fotbolls-VM expanderade till hela 48 nationer sommaren 2026.",
-          fields: [
-            { key: "a", label: "1a. Värdland 1 (tre länder delade på värdskapet)", type: "text" },
-            { key: "b", label: "1b. Värdland 2", type: "text" },
-            { key: "c", label: "1c. Värdland 3", type: "text" },
-            { key: "d", label: "2. Vem slog Miroslav Kloses gamla målrekord och kom upp i totalt 22 VM-mål?", type: "text" }
-          ],
-          gradeItems: [
-            { key: "hosts", label: "1. De tre värdländerna", fieldKeys: ["a", "b", "c"], pts: 1 },
-            { key: "d", label: "2. Slog Kloses målrekord (22 mål)", fieldKeys: ["d"], pts: 1 }
-          ]
-        },
-        {
-          id: 13, stage: 2, badge: "Musikfråga", badgeType: "music", pointsText: "3 poäng",
-          title: "Sommarens VM-hit",
-          desc: "Den här VM-låten letade sig in på topp 10 i både Sverige och Norge på Spotify 2026.",
+          id: 16, stage: 2, badge: "Musikfråga", badgeType: "music", pointsText: "3 poäng",
+          title: "Svenska Spotify-toppen",
           fields: [
             { key: "a", label: "1. Vad heter låten?", type: "text" },
-            { key: "b", label: "2. Världsstjärna 1 (1 poäng)", type: "text" },
-            { key: "c", label: "3. Världsstjärna 2 (1 poäng)", type: "text" }
+            { key: "b", label: "2. Vad heter artisten?", type: "text" },
+            { key: "c", label: "3. Vilken är världens största öken?", type: "text" }
           ],
           gradeItems: [
             { key: "a", label: "1. Låten", fieldKeys: ["a"], pts: 1 },
-            { key: "b", label: "2. Världsstjärna 1", fieldKeys: ["b"], pts: 1 },
-            { key: "c", label: "3. Världsstjärna 2", fieldKeys: ["c"], pts: 1 }
-          ]
-        },
-        {
-          id: 14, stage: 2, badge: "Sport", badgeType: "", pointsText: "1 poäng + 1 bonuspoäng",
-          title: "VM-finalen på MetLife Stadium",
-          desc: "1–0. Vilket land blev världsmästare i juli 2026 efter att ha besegrat Argentina i förlängning?",
-          fields: [
-            { key: "a", label: "1. Världsmästare (land)", type: "text" },
-            { key: "b", label: "Bonuspoäng: Vem gjorde det avgörande målet?", type: "text" }
-          ],
-          gradeItems: [
-            { key: "a", label: "1. Världsmästare", fieldKeys: ["a"], pts: 1 },
-            { key: "b", label: "Bonus: Avgörande målskytt", fieldKeys: ["b"], pts: 1, isBonus: true }
-          ]
-        },
-        {
-          id: 15, stage: 2, badge: "Sport & Musik", badgeType: "", pointsText: "3 poäng",
-          title: "Blågult i VM",
-          desc: "Alla hoppades innan sommarens VM på liknande succé som 94. Vi vet att Sverige tog brons 94 men…",
-          fields: [
-            { key: "a", label: "1. Vilka vann hela skiten?", type: "text" },
-            { key: "b", label: "2. Vilka slog Sverige i bronsmatchen?", type: "text" },
-            { key: "c", label: "3. Vilka är artisterna i bandet GES som gjorde Sveriges VM-låt det året?", type: "text" }
-          ],
-          gradeItems: [
-            { key: "a", label: "1. Vann VM 94", fieldKeys: ["a"], pts: 1 },
-            { key: "b", label: "2. Motstånd i bronsmatchen", fieldKeys: ["b"], pts: 1 },
-            { key: "c", label: "3. Artisterna i GES", fieldKeys: ["c"], pts: 1 }
-          ]
-        },
-        {
-          id: 16, stage: 2, badge: "Musikfråga", badgeType: "music", pointsText: "2 poäng",
-          title: "Svenska Spotify-toppen",
-          fields: [
-            { key: "a", label: "1. Vilken svensk duo ligger bakom den här låten som knep sjätteplatsen bland årets mest spelade låtar i Sverige?", type: "text" },
-            { key: "b", label: "2. Vad heter låten?", type: "text" }
-          ],
-          gradeItems: [
-            { key: "a", label: "1. Svensk duo", fieldKeys: ["a"], pts: 1 },
-            { key: "b", label: "2. Låten", fieldKeys: ["b"], pts: 1 }
+            { key: "b", label: "2. Artisten", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Världens största öken", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
@@ -1593,7 +1492,7 @@
           fields: [
             { key: "a", label: "1. Vad heter artisten?", type: "text" },
             { key: "b", label: "2. Vad heter låten?", type: "text" },
-            { key: "c", label: "3. I vilken känd Netflix-serie är artisten känd som skådespelare under namnet Joe Keery?", type: "text" }
+            { key: "c", label: "3. I vilken känd Netflix-serie ser vi artisten i rollen som Steve Harrington?", type: "text" }
           ],
           gradeItems: [
             { key: "a", label: "1. Artisten", fieldKeys: ["a"], pts: 1 },
@@ -1722,7 +1621,7 @@
         {
           id: 27, stage: 3, badge: "Bildfråga", badgeType: "image", pointsText: "3 poäng",
           title: "MÅSIFY",
-          desc: "Vilka tre klassiska albumomslag / artister föreställer bilderna på skärmen?",
+          desc: "Vad heter artisten på respektive bild?",
           fields: [
             { key: "a", label: "Bild 1", type: "text" },
             { key: "b", label: "Bild 2", type: "text" },
