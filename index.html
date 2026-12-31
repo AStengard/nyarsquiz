@@ -29,7 +29,6 @@
       --radius: 16px;
       --radius-sm: 12px;
       --shadow: 0 4px 16px rgba(24, 57, 43, 0.06);
-      --shadow-sm: 0 2px 8px rgba(24, 57, 43, 0.05);
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
@@ -186,7 +185,7 @@
     }
 
     /* =========================================================
-       STICKY TOPPFÄLT: FLIKAR + RÄTTNINGSLÄGE
+       STICKY TOPPFÄLT: ETAPPFLIKAR
        ========================================================= */
     .sticky-bar {
       position: sticky;
@@ -196,7 +195,7 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 12px 10px;
+      padding: 10px 12px;
     }
 
     .nav-tabs {
@@ -244,7 +243,7 @@
     }
 
     /* =========================================================
-       INNEHÅLL & ETAPPKORT
+       INNEHÅLL & ETAPPBANDEROLL
        ========================================================= */
     .main-content {
       padding: 14px 12px 0;
@@ -305,6 +304,7 @@
       margin-bottom: 14px;
       box-shadow: var(--shadow);
       transition: border-color 0.2s ease;
+      scroll-margin-top: 76px;
     }
 
     .q-card.answered {
@@ -435,12 +435,12 @@
     }
 
     .textarea-input {
-      min-height: 88px;
+      min-height: 80px;
       resize: vertical;
       line-height: 1.4;
     }
 
-    /* Checkbox-kort (Fråga 11 & 20) */
+    /* Checkbox-kort (Fråga 11 bonus) */
     .check-row {
       display: flex;
       align-items: center;
@@ -519,37 +519,411 @@
       display: block;
     }
 
+    /* OPUS-regler */
+    .opus-rules {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .opus-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .opus-pill {
+      background: #FFFFFF;
+      border: 1.5px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
     /* =========================================================
-       DRYCKESTWIST & ETAPP-NAVIGATION
+       SAMMANSTÄLLNING & RÄTTNING EFTER VARJE ETAPP
        ========================================================= */
-    .twist-card {
-      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
-      color: #FFFFFF;
+    .stage-summary {
+      margin: 22px 0 16px;
+      background: var(--card);
+      border: 1.5px solid var(--gold-border);
       border-radius: var(--radius);
-      padding: 14px 16px;
-      margin: 16px 0 12px;
+      overflow: hidden;
       box-shadow: var(--shadow);
     }
 
-    .twist-kicker {
+    .summary-header {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .summary-header-kicker {
       font-size: 11px;
       font-weight: 800;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
       color: #F2D293;
-      margin-bottom: 4px;
     }
 
-    .twist-text {
-      margin: 0;
+    .summary-header h3 {
+      margin: 2px 0 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .summary-header-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .summary-score-badge {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(242, 210, 147, 0.5);
+      color: #F2D293;
+      border-radius: 12px;
+      padding: 6px 11px;
+      text-align: center;
+      min-width: 72px;
+    }
+
+    .summary-score-badge strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .summary-score-badge span {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .summary-q {
+      padding: 12px 14px;
+      border-bottom: 1px solid #EFECE4;
+    }
+
+    .summary-q:last-of-type {
+      border-bottom: none;
+    }
+
+    .summary-q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .summary-q-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .summary-q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 7px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .summary-q-pts {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .summary-q-pts.has-pts {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .summary-q-pts.neg-pts {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      background: #FAFAF7;
+      border: 1px solid #ECE9E0;
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .summary-item.is-correct {
+      background: var(--success-soft);
+      border-color: #B4E0C8;
+    }
+
+    .summary-item.is-wrong {
+      background: var(--danger-soft);
+      border-color: #F2C0BB;
+    }
+
+    .summary-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .summary-item-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .summary-item-pts-tag {
+      display: inline-block;
+      color: var(--gold-dark);
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .summary-item-ans {
       font-size: 14px;
-      font-weight: 600;
-      line-height: 1.4;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
     }
 
+    .summary-item-ans.empty {
+      color: #9AA5A0;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .grade-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .grade-btn {
+      min-width: 60px;
+      min-height: 38px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: all 0.12s ease;
+    }
+
+    .grade-btn:active {
+      transform: scale(0.96);
+    }
+
+    .grade-btn.active-correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(30, 126, 78, 0.25);
+    }
+
+    .grade-btn.active-wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(192, 57, 43, 0.25);
+    }
+
+    .opus-grade-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .opus-grade-row .grade-btn {
+      width: 100%;
+      min-height: 44px;
+      font-size: 13px;
+    }
+
+    .summary-stage-footer {
+      background: var(--gold-soft);
+      border-top: 1.5px solid var(--gold-border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .summary-stage-footer-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .summary-stage-footer-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .summary-stage-footer-pts {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       TOTALPOÄNG-KORT (EFTER ALLA ETAPPER & I ÖVERSIKT)
+       ========================================================= */
+    .final-total-card {
+      background: linear-gradient(150deg, var(--forest) 0%, var(--forest-dark) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin: 16px 0;
+      box-shadow: 0 8px 24px rgba(16, 40, 30, 0.2);
+      border: 1.5px solid rgba(242, 210, 147, 0.35);
+    }
+
+    .final-total-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F2D293;
+    }
+
+    .final-total-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 4px 0 14px;
+    }
+
+    .final-total-head h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .final-total-team {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .final-stages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .final-stage-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .final-stage-box span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 3px;
+    }
+
+    .final-stage-box strong {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .final-grand-row {
+      background: rgba(197, 139, 42, 0.22);
+      border: 1.5px solid rgba(242, 210, 147, 0.55);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .final-grand-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: #F2D293;
+    }
+
+    .final-grand-meta {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 2px;
+    }
+
+    .final-grand-score {
+      font-size: 28px;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       ETAPP-NAVIGATION
+       ========================================================= */
     .stage-nav-btn {
       width: 100%;
       min-height: 50px;
+      margin-top: 6px;
       background: var(--gold);
       color: #FFFFFF;
       border: none;
@@ -629,6 +1003,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      transition: background-color 0.15s;
     }
 
     .btn-primary.copied {
@@ -670,12 +1045,33 @@
 
     .matrix-row {
       display: grid;
-      grid-template-columns: 36px 1fr;
+      grid-template-columns: 36px 1fr auto;
       gap: 10px;
       align-items: start;
       padding: 10px 14px;
       border-bottom: 1px solid #F0EDE6;
       cursor: pointer;
+    }
+
+    .matrix-pts-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    .matrix-pts-pill.has-pts {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .matrix-pts-pill.neg-pts {
+      background: var(--danger-soft);
+      color: var(--danger);
     }
 
     .matrix-row:last-child {
@@ -708,6 +1104,7 @@
       font-weight: 600;
       color: var(--text);
       word-break: break-word;
+      white-space: pre-line;
     }
 
     .matrix-ans.empty {
@@ -796,7 +1193,7 @@
         <div>
           <span class="hero-kicker">Nyårsafton i fjällen</span>
           <h1 class="hero-title">Det stora Nyårsquizet 2026</h1>
-          <p class="hero-subtitle">Nyårsafton i fjällen · 30 frågor</p>
+          <p class="hero-subtitle">30 frågor uppdelade i tre etapper</p>
         </div>
         <div class="save-pill" id="saveStatus">Sparat lokalt</div>
       </div>
@@ -852,9 +1249,9 @@
         <div class="stage-banner">
           <div class="stage-banner-kicker">Etapp 1 · Fråga 1–10</div>
           <h2>Vinter, Vår &amp; Mello-yra</h2>
-          <p>Sist i etappen tar 3 klunkar per person. Etappvinnaren delar ut 2 klunkar.</p>
         </div>
         <div id="stage1Questions"></div>
+        <div id="stage1Summary"></div>
         <button type="button" class="stage-nav-btn" data-goto="stage2">Gå vidare till Etapp 2 →</button>
       </section>
 
@@ -863,9 +1260,9 @@
         <div class="stage-banner">
           <div class="stage-banner-kicker">Etapp 2 · Fråga 11–20</div>
           <h2>Sommar, VM-feber &amp; Pop-nostalgi</h2>
-          <p>Sist i etappen tar 3 klunkar per person. Etappvinnaren delar ut 2 klunkar.</p>
         </div>
         <div id="stage2Questions"></div>
+        <div id="stage2Summary"></div>
         <button type="button" class="stage-nav-btn" data-goto="stage3">Gå vidare till Etapp 3 →</button>
       </section>
 
@@ -874,10 +1271,12 @@
         <div class="stage-banner">
           <div class="stage-banner-kicker">Etapp 3 · Fråga 21–30</div>
           <h2>Höst, Valdrama &amp; Årets Snackisar</h2>
-          <p>Sista etappen innan prisutdelning, Flip Cup-final och tolvslaget!</p>
+          <p>Sista etappen – Gott Nytt År 2027!</p>
         </div>
         <div id="stage3Questions"></div>
-        <button type="button" class="stage-nav-btn" data-goto="overview" style="margin-top: 8px;">Gå till Svarsmatris →</button>
+        <div id="stage3Summary"></div>
+        <div id="stage3TotalScore"></div>
+        <button type="button" class="stage-nav-btn" data-goto="overview">Gå till Svarsmatris &amp; Totalresultat →</button>
       </section>
 
       <!-- ÖVERSIKT / SVARSMATRIS -->
@@ -885,6 +1284,7 @@
         <div class="stage-banner">
           <div class="stage-banner-kicker">Sammanställning</div>
           <h2>Svarsmatris</h2>
+          <p>Tryck på en rad för att hoppa direkt till frågan och ändra ert svar.</p>
         </div>
 
         <div class="matrix-team-card">
@@ -894,6 +1294,8 @@
           </div>
           <div class="matrix-count-pill" id="overviewCountPill">0 / 29</div>
         </div>
+
+        <div id="overviewTotalScore"></div>
 
         <div class="action-row">
           <button type="button" class="btn-primary" id="copyBtn">Kopiera alla svar</button>
@@ -922,19 +1324,26 @@
       "use strict";
 
       /* =========================================================
-         DATASTRUKTUR FÖR ALLA 30 FRÅGOR (UTAN FACIT)
+         KONSTANTER & FRÅGEDATA (UTAN FACIT)
          ========================================================= */
-      const STORAGE_KEY = "nyarsquiz_2026_state_v2";
-      // Strikt bokstavsordning för partierna i Fråga 22
+      const STORAGE_KEY = "nyarsquiz_2026_state_v4";
+
+      // Samtliga 8 riksdagspartier i strikt bokstavsordning (ej i valresultatordning)
       const PARTIES = [
-        "Centerpartiet (C)",
-        "Kristdemokraterna (KD)",
-        "Liberalerna (L)",
-        "Miljöpartiet (MP)",
-        "Moderaterna (M)",
-        "Socialdemokraterna (S)",
-        "Sverigedemokraterna (SD)",
-        "Vänsterpartiet (V)"
+        { code: "C", label: "Centerpartiet (C)" },
+        { code: "KD", label: "Kristdemokraterna (KD)" },
+        { code: "L", label: "Liberalerna (L)" },
+        { code: "MP", label: "Miljöpartiet (MP)" },
+        { code: "M", label: "Moderaterna (M)" },
+        { code: "S", label: "Socialdemokraterna (S)" },
+        { code: "SD", label: "Sverigedemokraterna (SD)" },
+        { code: "V", label: "Vänsterpartiet (V)" }
+      ];
+
+      const STAGES = [
+        { id: 1, tab: "stage1", title: "Etapp 1 · Vinter, Vår & Mello-yra" },
+        { id: 2, tab: "stage2", title: "Etapp 2 · Sommar, VM-feber & Pop-nostalgi" },
+        { id: 3, tab: "stage3", title: "Etapp 3 · Höst, Valdrama & Årets Snackisar" }
       ];
 
       const QUESTIONS = [
@@ -947,32 +1356,54 @@
             { key: "a", label: "1. Vad heter artisten?", type: "text" },
             { key: "b", label: "2. Vad heter låten?", type: "text" },
             { key: "c", label: "3. I vilken stad hölls årets Eurovision Song Contest?", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Artist", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Låt", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. ESC-stad", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
-          id: 2, stage: 1, badge: "Sport", badgeType: "", pointsText: "2 poäng",
+          id: 2, stage: 1, badge: "Sport", badgeType: "", pointsText: "3 poäng",
           title: "Vinter-OS i Milano Cortina",
           desc: "Sverige gjorde sitt bästa vinter-OS hittills med totalt 18 medaljer.",
           fields: [
             { key: "a", label: "1. Hur många guld tog Sverige?", type: "text", inputmode: "numeric" },
             { key: "b", label: "2. Vilken ny vintersport gjorde debut detta OS?", type: "text" },
             { key: "c", label: "3. Vilket land tog flest medaljer?", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Antal svenska guld", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Ny vintersport", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Flest medaljer (land)", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
-          id: 3, stage: 1, badge: "Musikfråga", badgeType: "music", pointsText: "1 poäng",
+          id: 3, stage: 1, badge: "Musikfråga", badgeType: "music", pointsText: "3 poäng",
           title: "Kultcomeback i Mello",
-          desc: "Vilket svenskt kultband gjorde comeback i Melodifestivalen 2026 med den här låten, som klättrade in på topp 10 på Spotify i Sverige?",
+          desc: "Detta band gjorde comeback i Melodifestivalen 2026 med den här låten, som klättrade in på topp 10 på Spotify i Sverige.",
           fields: [
-            { key: "a", label: "Band", type: "text" }
+            { key: "a", label: "1. Vad heter bandet?", type: "text" },
+            { key: "b", label: "2. Vad heter låten?", type: "text" },
+            { key: "c", label: "3. Bandet är framförallt känt för en låt som släpptes 2002. Vad heter låten?", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Bandet", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Låten", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Låt från 2002", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
-          id: 4, stage: 1, badge: "Sport", badgeType: "", pointsText: "1 poäng",
+          id: 4, stage: 1, badge: "Sport", badgeType: "", pointsText: "2 poäng",
           title: "Svenska OS-hjältar",
-          desc: "Vilket svenskt syskonpar tog hem OS-guldet i curlingens mixed-dubbel under Milano Cortina 2026?",
+          desc: "Vilket svenskt syskonpar tog hem OS-guldet i curlingens mixed-dubbel under Milano Cortina 2026? (ett poäng per hjälte)",
           fields: [
-            { key: "a", label: "Syskonpar", type: "text" }
+            { key: "a", label: "1. OS-hjälte 1", type: "text" },
+            { key: "b", label: "2. OS-hjälte 2", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. OS-hjälte 1", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. OS-hjälte 2", fieldKeys: ["b"], pts: 1 }
           ]
         },
         {
@@ -981,7 +1412,12 @@
           fields: [
             { key: "a", label: "1. Vad heter låten?", type: "text" },
             { key: "b", label: "2. Vad heter artisten?", type: "text" },
-            { key: "c", label: "3. Vem var huvudakten i Super Bowl LX:s halvtidsshow, där artisten dök upp som hemlig gäst?", type: "text" }
+            { key: "c", label: "3. Vem var huvudakten i Super Bowl LX:s halvtidsshow, där denna artist dök upp som hemlig gäst?", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Låten", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Artisten", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Huvudakt halvtidsshow", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
@@ -989,7 +1425,10 @@
           title: "Super Bowl LX",
           desc: "Vilket lag vann Super Bowl LX i februari 2026 genom att besegra New England Patriots? (Slutresultat: 29–13)",
           fields: [
-            { key: "a", label: "Lag", type: "text" }
+            { key: "a", label: "Vinnande lag", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "Vinnande lag", fieldKeys: ["a"], pts: 1 }
           ]
         },
         {
@@ -997,7 +1436,10 @@
           title: "Oscarsgalan 2026",
           desc: "Vilken film i regi av Paul Thomas Anderson vann Bästa film på Oscarsgalan i mars 2026? (6 Oscarsstatyetter totalt)",
           fields: [
-            { key: "a", label: "Film", type: "text" }
+            { key: "a", label: "Filmtitel", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "Filmtitel", fieldKeys: ["a"], pts: 1 }
           ]
         },
         {
@@ -1007,46 +1449,71 @@
             { key: "a", label: "1. Vad heter låten?", type: "text" },
             { key: "b", label: "2. Vad heter artisten?", type: "text" },
             { key: "c", label: "3. Vilket land vann Eurovision Song Contest 2026 med den här låten?", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Låten", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Artisten", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Vinnarland", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
-          id: 9, stage: 1, badge: "Nyheter", badgeType: "", pointsText: "1 poäng",
+          id: 9, stage: 1, badge: "Rymden", badgeType: "", pointsText: "1 poäng",
           title: "Rymdhistorik i april",
           desc: "För första gången på över 50 år rundade människor månen i rymdfarkosten Orion och slog avståndsrekordet från jorden. Vad hette NASA-uppdraget?",
           fields: [
-            { key: "a", label: "NASA-uppdrag", type: "text" }
+            { key: "a", label: "NASA-uppdragets namn", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "NASA-uppdraget", fieldKeys: ["a"], pts: 1 }
           ]
         },
         {
           id: 10, stage: 1, badge: "Bildfråga", badgeType: "image", pointsText: "3 poäng",
           title: "Måsney+",
-          desc: "Vilka tre filmer föreställer bilderna?",
+          desc: "Vilka tre filmer föreställer bilderna på skärmen?",
           fields: [
             { key: "a", label: "Bild 1", type: "text" },
             { key: "b", label: "Bild 2", type: "text" },
             { key: "c", label: "Bild 3", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "Bild 1", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "Bild 2", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "Bild 3", fieldKeys: ["c"], pts: 1 }
           ]
         },
 
         // --- ETAPP 2 (11–20) ---
         {
-          id: 11, stage: 2, badge: "Musikfråga", badgeType: "music", pointsText: "2 poäng + bonus",
+          id: 11, stage: 2, badge: "Musikfråga", badgeType: "music", pointsText: "3 poäng + 1 bonuspoäng",
           title: "Sveriges mest spelade låt",
           desc: "Låten blev Sveriges mest spelade på Spotify 2026.",
           fields: [
             { key: "a", label: "1. Vad heter artisten?", type: "text" },
-            { key: "b", label: "2. Vad heter hennes nya samarbete med PinkPantheress som exploderade efter vinter-OS?", type: "text" },
-            { key: "bonus", label: "Bonus: Vi kan dansen till den spelade låten!", type: "checkbox" }
+            { key: "b", label: "2. Vad heter låten?", type: "text" },
+            { key: "c", label: "3. Vad heter hennes nya samarbete med PinkPantheress som exploderade efter vinter-OS?", type: "text" },
+            { key: "bonus", label: "Bonuspoäng: Vi kan dansen till den spelade låten!", type: "checkbox" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Artisten", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Låten", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Samarbete med PinkPantheress", fieldKeys: ["c"], pts: 1 },
+            { key: "bonus", label: "Bonus: Kan dansen", fieldKeys: ["bonus"], pts: 1, isBonus: true }
           ]
         },
         {
-          id: 12, stage: 2, badge: "Sport", badgeType: "", pointsText: "1 poäng",
+          id: 12, stage: 2, badge: "Sport", badgeType: "", pointsText: "2 poäng",
           title: "Fotbolls-VM 2026",
-          desc: "Herrarnas fotbolls-VM expanderade till hela 48 nationer sommaren 2026. Vilka tre länder delade på värdskapet?",
+          desc: "Herrarnas fotbolls-VM expanderade till hela 48 nationer sommaren 2026.",
           fields: [
-            { key: "a", label: "Land 1", type: "text" },
-            { key: "b", label: "Land 2", type: "text" },
-            { key: "c", label: "Land 3", type: "text" }
+            { key: "a", label: "1a. Värdland 1 (tre länder delade på värdskapet)", type: "text" },
+            { key: "b", label: "1b. Värdland 2", type: "text" },
+            { key: "c", label: "1c. Värdland 3", type: "text" },
+            { key: "d", label: "2. Vem slog Miroslav Kloses gamla målrekord och kom upp i totalt 22 VM-mål?", type: "text" }
+          ],
+          gradeItems: [
+            { key: "hosts", label: "1. De tre värdländerna", fieldKeys: ["a", "b", "c"], pts: 1 },
+            { key: "d", label: "2. Slog Kloses målrekord (22 mål)", fieldKeys: ["d"], pts: 1 }
           ]
         },
         {
@@ -1055,35 +1522,53 @@
           desc: "Den här VM-låten letade sig in på topp 10 i både Sverige och Norge på Spotify 2026.",
           fields: [
             { key: "a", label: "1. Vad heter låten?", type: "text" },
-            { key: "b", label: "2. Världsstjärna 1", type: "text" },
-            { key: "c", label: "3. Världsstjärna 2", type: "text" }
+            { key: "b", label: "2. Världsstjärna 1 (1 poäng)", type: "text" },
+            { key: "c", label: "3. Världsstjärna 2 (1 poäng)", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Låten", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Världsstjärna 1", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Världsstjärna 2", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
           id: 14, stage: 2, badge: "Sport", badgeType: "", pointsText: "1 poäng + 1 bonuspoäng",
           title: "VM-finalen på MetLife Stadium",
-          desc: "Vilket land blev världsmästare i juli 2026 efter att ha besegrat Argentina i förlängning (1–0)?",
+          desc: "1–0. Vilket land blev världsmästare i juli 2026 efter att ha besegrat Argentina i förlängning?",
           fields: [
             { key: "a", label: "1. Världsmästare (land)", type: "text" },
-            { key: "b", label: "2. Bonuspoäng: Vem gjorde det avgörande målet?", type: "text" }
+            { key: "b", label: "Bonuspoäng: Vem gjorde det avgörande målet?", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Världsmästare", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "Bonus: Avgörande målskytt", fieldKeys: ["b"], pts: 1, isBonus: true }
           ]
         },
         {
-          id: 15, stage: 2, badge: "Sport", badgeType: "", pointsText: "2 poäng",
+          id: 15, stage: 2, badge: "Sport & Musik", badgeType: "", pointsText: "3 poäng",
           title: "Blågult i VM",
           desc: "Alla hoppades innan sommarens VM på liknande succé som 94. Vi vet att Sverige tog brons 94 men…",
           fields: [
             { key: "a", label: "1. Vilka vann hela skiten?", type: "text" },
             { key: "b", label: "2. Vilka slog Sverige i bronsmatchen?", type: "text" },
             { key: "c", label: "3. Vilka är artisterna i bandet GES som gjorde Sveriges VM-låt det året?", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Vann VM 94", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Motstånd i bronsmatchen", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Artisterna i GES", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
           id: 16, stage: 2, badge: "Musikfråga", badgeType: "music", pointsText: "2 poäng",
           title: "Svenska Spotify-toppen",
           fields: [
-            { key: "a", label: "1. Vilken svensk duo ligger bakom den här låten (6:e mest spelade i Sverige)?", type: "text" },
+            { key: "a", label: "1. Vilken svensk duo ligger bakom den här låten som knep sjätteplatsen bland årets mest spelade låtar i Sverige?", type: "text" },
             { key: "b", label: "2. Vad heter låten?", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Svensk duo", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Låten", fieldKeys: ["b"], pts: 1 }
           ]
         },
         {
@@ -1093,7 +1578,12 @@
           fields: [
             { key: "a", label: "1. Var träffades kungaparet?", type: "text" },
             { key: "b", label: "2. Hur många barnbarn har kungen?", type: "text", inputmode: "numeric" },
-            { key: "c", label: "3. Varför flyttade hovet det stora firandet från 19 juni till lördagen den 13 juni?", type: "text" }
+            { key: "c", label: "3. Varför flyttade hovet det stora firandet från den 19 juni till lördagen den 13 juni?", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Var träffades kungaparet?", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Antal barnbarn", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Varför flyttades firandet?", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
@@ -1103,7 +1593,12 @@
           fields: [
             { key: "a", label: "1. Vad heter artisten?", type: "text" },
             { key: "b", label: "2. Vad heter låten?", type: "text" },
-            { key: "c", label: "3. I vilken känd Netflix-serie är han känd som skådespelare under namnet Joe Keery?", type: "text" }
+            { key: "c", label: "3. I vilken känd Netflix-serie är artisten känd som skådespelare under namnet Joe Keery?", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Artisten", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Låten", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Netflix-serien", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
@@ -1111,14 +1606,18 @@
           title: "Svensk Oscars-succé",
           desc: "Kompositören Ludwig Göransson vann ännu en Oscar 2026 för bästa filmmusik. Till vilken omtalad film med hela 16 nomineringar skrev han musiken?",
           fields: [
-            { key: "a", label: "Film", type: "text" }
+            { key: "a", label: "Filmtitel", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "Filmtitel", fieldKeys: ["a"], pts: 1 }
           ]
         },
         {
-          id: 20, stage: 2, badge: "Dryckeslek", badgeType: "gold", pointsText: "Paus",
-          isSpecialOpus: true,
+          id: 20, stage: 2, badge: "Dryckeslek", badgeType: "gold", pointsText: "Special",
           title: "OPUS",
-          fields: []
+          isSpecialOpus: true,
+          fields: [],
+          gradeItems: []
         },
 
         // --- ETAPP 3 (21–30) ---
@@ -1128,49 +1627,81 @@
           fields: [
             { key: "a", label: "1. Vad heter artisten?", type: "text" },
             { key: "b", label: "2. Vad heter låten?", type: "text" },
-            { key: "c", label: "3. Svensk stjärnproducent 1", type: "text" },
+            { key: "c", label: "3. Svensk stjärnproducent 1 (skrivit & producerat låten)", type: "text" },
             { key: "d", label: "4. Svensk stjärnproducent 2", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Artisten", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Låten", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Producent 1", fieldKeys: ["c"], pts: 1 },
+            { key: "d", label: "4. Producent 2", fieldKeys: ["d"], pts: 1 }
           ]
         },
         {
           id: 22, stage: 3, badge: "Valet 2026", badgeType: "", pointsText: "4 poäng",
-          isPartyRank: true,
           title: "Riksdagsvalet & regeringspusslet",
-          desc: "Efter valet den 13 september dröjde det till december innan en ny regering tillträdde (Kristersson II). Rangordna samtliga partier i storleksordning (antal mandat) enligt årets valresultat (0,5 poäng per rätt).",
+          desc: "Efter valet den 13 september dröjde det till december innan en ny regering tillträdde. Rangordna samtliga partier i storleksordning (antal mandat) enligt årets valresultat (0,5 poäng per rätt).",
+          isPartyRank: true,
           fields: [
-            { key: "r1", label: "Plats 1 – Störst", type: "party" },
-            { key: "r2", label: "Plats 2", type: "party" },
-            { key: "r3", label: "Plats 3", type: "party" },
-            { key: "r4", label: "Plats 4", type: "party" },
-            { key: "r5", label: "Plats 5", type: "party" },
-            { key: "r6", label: "Plats 6", type: "party" },
-            { key: "r7", label: "Plats 7", type: "party" },
-            { key: "r8", label: "Plats 8 – Minst", type: "party" }
+            { key: "r1", label: "1. Störst" },
+            { key: "r2", label: "2." },
+            { key: "r3", label: "3." },
+            { key: "r4", label: "4." },
+            { key: "r5", label: "5." },
+            { key: "r6", label: "6." },
+            { key: "r7", label: "7." },
+            { key: "r8", label: "8. Minst" }
+          ],
+          gradeItems: [
+            { key: "r1", label: "Plats 1 (störst)", fieldKeys: ["r1"], pts: 0.5 },
+            { key: "r2", label: "Plats 2", fieldKeys: ["r2"], pts: 0.5 },
+            { key: "r3", label: "Plats 3", fieldKeys: ["r3"], pts: 0.5 },
+            { key: "r4", label: "Plats 4", fieldKeys: ["r4"], pts: 0.5 },
+            { key: "r5", label: "Plats 5", fieldKeys: ["r5"], pts: 0.5 },
+            { key: "r6", label: "Plats 6", fieldKeys: ["r6"], pts: 0.5 },
+            { key: "r7", label: "Plats 7", fieldKeys: ["r7"], pts: 0.5 },
+            { key: "r8", label: "Plats 8 (minst)", fieldKeys: ["r8"], pts: 0.5 }
           ]
         },
         {
           id: 23, stage: 3, badge: "Valet 2026", badgeType: "", pointsText: "1 poäng",
           title: "Flest personröster i valet",
-          desc: "Vilken politiker fick flest kryss (372 000+) av samtliga kandidater i riksdagsvalet 2026?",
+          desc: "372 000+ kryss. Vilken politiker fick flest kryss av samtliga kandidater i riksdagsvalet 2026?",
           fields: [
             { key: "a", label: "Politiker", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "Politiker", fieldKeys: ["a"], pts: 1 }
           ]
         },
         {
-          id: 24, stage: 3, badge: "Musikfråga", badgeType: "music", pointsText: "1 poäng",
-          title: "Årets mest streamade artist på Spotify",
+          id: 24, stage: 3, badge: "Musikfråga", badgeType: "music", pointsText: "3 poäng",
+          title: "Årets mest streamade artist",
           desc: "Denna artist blev 2026 års mest streamade artist på Spotify.",
           fields: [
             { key: "a", label: "1. Vad heter artisten?", type: "text" },
             { key: "b", label: "2. Vad heter låten?", type: "text" },
             { key: "c", label: "3. Hur många gånger har artisten blivit världens mest streamade artist på Spotify?", type: "text", inputmode: "numeric" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Artisten", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Låten", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Antal gånger mest streamad", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
-          id: 25, stage: 3, badge: "Övrigt", badgeType: "", pointsText: "1 poäng",
-          title: "Catflix",
+          id: 25, stage: 3, badge: "Lokalt", badgeType: "", pointsText: "3 poäng",
+          title: "Vemdalen",
+          desc: "Vi befinner oss i Vemdalen och har nu åkt här ett par dagar. Hur bra kan ni systemet?",
           fields: [
-            { key: "a", label: "Svar (fritext)", type: "textarea" }
+            { key: "a", label: "1. Pass Express i Skalspasset leder till totalt fyra backar: två blåa (Pers och Hildings) och en svart (Skals). Vad heter den röda backen som går ner till samma lift?", type: "text" },
+            { key: "b", label: "2. Utöver Vemdalsskalet kan liftkortet användas i ytterligare två system. Vad heter dessa?", type: "text" },
+            { key: "c", label: "3. Hur många ankarliftar (T-liftar) finns det totalt i systemet?", type: "text", inputmode: "numeric" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Röda backen (Pass Express)", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Två övriga skidsystem", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Antal ankarliftar (T-liftar)", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
@@ -1178,19 +1709,29 @@
           title: "Record of the Year 2026",
           desc: "Denna låt tog hem det tunga priset Record of the Year på Grammygalan 2026.",
           fields: [
-            { key: "a", label: "1. Artist 1 i duetten", type: "text" },
-            { key: "b", label: "2. Artist 2 i duetten", type: "text" },
+            { key: "a", label: "1. Artist 1 i duetten (1 poäng)", type: "text" },
+            { key: "b", label: "2. Artist 2 i duetten (1 poäng)", type: "text" },
             { key: "c", label: "3. Vad heter låten?", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Artist 1", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Artist 2", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Låten", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
           id: 27, stage: 3, badge: "Bildfråga", badgeType: "image", pointsText: "3 poäng",
           title: "MÅSIFY",
-          desc: "Vilka tre skivomslag/artister föreställer bilderna?",
+          desc: "Vilka tre klassiska albumomslag / artister föreställer bilderna på skärmen?",
           fields: [
             { key: "a", label: "Bild 1", type: "text" },
             { key: "b", label: "Bild 2", type: "text" },
             { key: "c", label: "Bild 3", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "Bild 1", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "Bild 2", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "Bild 3", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
@@ -1198,16 +1739,24 @@
           title: "Årets Julklapp 2026",
           desc: "HUI Research utsåg i november en julklapp som speglar årets stora tränings- och löparboom. Vad blev Årets Julklapp 2026?",
           fields: [
-            { key: "a", label: "Årets Julklapp", type: "text" }
+            { key: "a", label: "Årets Julklapp 2026", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "Årets Julklapp 2026", fieldKeys: ["a"], pts: 1 }
           ]
         },
         {
           id: 29, stage: 3, badge: "Musikfråga", badgeType: "music", pointsText: "3 poäng",
-          title: "50-årsjubileum (1976)",
+          title: "50 års jubileum!",
           fields: [
             { key: "a", label: "1. Vad heter låten?", type: "text" },
             { key: "b", label: "2. Vad heter artisten?", type: "text" },
-            { key: "c", label: "3. Samma år grundades Apple av Steve Jobs. 50 år senare har Apple släppt sin första vikbara telefon. Vad heter denna?", type: "text" }
+            { key: "c", label: "3. Samma år (1976) grundades Apple av Steve Jobs. 50 år senare har Apple släppt sin första vikbara telefon. Vad heter denna?", type: "text" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. Låten", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. Artisten", fieldKeys: ["b"], pts: 1 },
+            { key: "c", label: "3. Apples vikbara telefon", fieldKeys: ["c"], pts: 1 }
           ]
         },
         {
@@ -1215,311 +1764,632 @@
           title: "Nyordslistan 2026",
           desc: "Språkrådet presenterade 2026 totalt 23 nya ord. Vad betyder dessa två?",
           fields: [
-            { key: "a", label: "1. skavmaxa (1 poäng)", type: "text" },
-            { key: "b", label: "2. swag-gap (1 poäng)", type: "text" }
+            { key: "a", label: "1. skavmaxa (1 poäng)", type: "textarea" },
+            { key: "b", label: "2. swag-gap (1 poäng)", type: "textarea" }
+          ],
+          gradeItems: [
+            { key: "a", label: "1. skavmaxa", fieldKeys: ["a"], pts: 1 },
+            { key: "b", label: "2. swag-gap", fieldKeys: ["b"], pts: 1 }
           ]
         }
       ];
 
-      /* =========================================================
-         APPLIKATIONENS TILLSTÅND (STATE)
-         ========================================================= */
-      function createEmptyState() {
-        return {
-          teamName: "",
-          teamMembers: "",
-          activeTab: "stage1",
-          answers: {} // { "1": { a: "...", b: "..." }, ... }
-        };
-      }
+      // Totalt antal frågor som kan besvaras i formuläret (exkl. OPUS)
+      const TOTAL_ANSWERABLE = QUESTIONS.filter(function (q) {
+        return !q.isSpecialOpus;
+      }).length;
 
-      let state = loadState();
+      /* =========================================================
+         STATE & LOKAL SPARNING (MED FELHANTERING)
+         ========================================================= */
+      let state = {
+        teamName: "",
+        teamMembers: "",
+        activeTab: "stage1",
+        answers: {},
+        grades: {}
+      };
+
+      let saveTimer = null;
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return createEmptyState();
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
           const parsed = JSON.parse(raw);
-          return Object.assign(createEmptyState(), parsed);
+          if (parsed && typeof parsed === "object") {
+            state.teamName = typeof parsed.teamName === "string" ? parsed.teamName : "";
+            state.teamMembers = typeof parsed.teamMembers === "string" ? parsed.teamMembers : "";
+            state.activeTab = typeof parsed.activeTab === "string" ? parsed.activeTab : "stage1";
+            state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+            state.grades = parsed.grades && typeof parsed.grades === "object" ? parsed.grades : {};
+          }
         } catch (err) {
-          return createEmptyState();
+          // Fortsätt med tomt tillstånd om localStorage blockeras (t.ex. privat surfning)
         }
       }
 
-      let saveTimer = null;
       function saveState() {
+        const statusEl = document.getElementById("saveStatus");
+        if (statusEl) statusEl.textContent = "Sparar...";
+
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          const pill = document.getElementById("saveStatus");
-          if (pill) {
-            pill.textContent = "Sparat ✓";
-            clearTimeout(saveTimer);
-            saveTimer = setTimeout(() => {
-              pill.textContent = "Sparat lokalt";
-            }, 1200);
-          }
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (err) {
-          // Ignorera om localStorage är blockerat
+          if (statusEl) statusEl.textContent = "Ej sparat (privat läge)";
+          return;
         }
+
+        window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(function () {
+          if (statusEl) statusEl.textContent = "Sparat lokalt";
+        }, 450);
+      }
+
+      function getAnswer(qId, key) {
+        if (!state.answers[qId]) return "";
+        const val = state.answers[qId][key];
+        return val === undefined || val === null ? "" : val;
+      }
+
+      function setAnswer(qId, key, value) {
+        if (!state.answers[qId]) state.answers[qId] = {};
+        state.answers[qId][key] = value;
+        saveState();
+      }
+
+      function getGrade(qId, itemKey) {
+        if (!state.grades[qId]) return null;
+        return state.grades[qId][itemKey] || null;
+      }
+
+      function setGrade(qId, itemKey, status) {
+        if (!state.grades[qId]) state.grades[qId] = {};
+        // Klick på redan vald knapp återställer till orättad
+        state.grades[qId][itemKey] = state.grades[qId][itemKey] === status ? null : status;
+        saveState();
       }
 
       /* =========================================================
-         HJÄLPFUNKTIONER
+         POÄNGBERÄKNING & HJÄLPFUNKTIONER
          ========================================================= */
+      function formatPts(num) {
+        const clean = Math.round(num * 10) / 10;
+        if (clean === 0) return "0";
+        const str = String(clean).replace(".", ",");
+        return str.replace("-", "−");
+      }
+
+      function getPartyLabel(code) {
+        const found = PARTIES.find(function (p) { return p.code === code; });
+        return found ? found.label : code;
+      }
+
+      function getGradeItemAnswerText(q, item) {
+        if (q.isPartyRank) {
+          const code = getAnswer(q.id, item.fieldKeys[0]);
+          return code ? getPartyLabel(code) : "";
+        }
+
+        const vals = [];
+        item.fieldKeys.forEach(function (fk) {
+          const fieldDef = q.fields.find(function (f) { return f.key === fk; });
+          const val = getAnswer(q.id, fk);
+          if (fieldDef && fieldDef.type === "checkbox") {
+            vals.push(val ? "✓ Laget kan dansen" : "Ej ikryssad");
+          } else if (typeof val === "string" && val.trim().length > 0) {
+            vals.push(val.trim());
+          }
+        });
+        return vals.join(", ");
+      }
+
+      function getQuestionScore(q) {
+        if (q.isSpecialOpus) {
+          const opusStatus = getGrade(q.id, "opus");
+          return {
+            earned: opusStatus === "penalty" ? -3 : 0,
+            max: 0,
+            gradedCount: opusStatus ? 1 : 0,
+            totalItems: 1
+          };
+        }
+
+        let earned = 0;
+        let max = 0;
+        let gradedCount = 0;
+
+        q.gradeItems.forEach(function (item) {
+          max += item.pts;
+          const st = getGrade(q.id, item.key);
+          if (st === "correct") {
+            earned += item.pts;
+            gradedCount += 1;
+          } else if (st === "wrong") {
+            gradedCount += 1;
+          }
+        });
+
+        return {
+          earned: earned,
+          max: max,
+          gradedCount: gradedCount,
+          totalItems: q.gradeItems.length
+        };
+      }
+
+      function getStageScore(stageId) {
+        let earned = 0;
+        let max = 0;
+        let gradedCount = 0;
+        let totalItems = 0;
+
+        QUESTIONS.filter(function (q) { return q.stage === stageId; }).forEach(function (q) {
+          const qs = getQuestionScore(q);
+          earned += qs.earned;
+          max += qs.max;
+          gradedCount += qs.gradedCount;
+          totalItems += qs.totalItems;
+        });
+
+        return {
+          earned: earned,
+          max: max,
+          gradedCount: gradedCount,
+          totalItems: totalItems
+        };
+      }
+
+      function getTotalScore() {
+        const s1 = getStageScore(1);
+        const s2 = getStageScore(2);
+        const s3 = getStageScore(3);
+
+        return {
+          s1: s1,
+          s2: s2,
+          s3: s3,
+          earned: s1.earned + s2.earned + s3.earned,
+          max: s1.max + s2.max + s3.max,
+          gradedCount: s1.gradedCount + s2.gradedCount + s3.gradedCount,
+          totalItems: s1.totalItems + s2.totalItems + s3.totalItems
+        };
+      }
+
       function escapeHtml(str) {
-        return String(str || "")
+        return String(str)
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
       function isQuestionAnswered(q) {
-        if (q.isSpecialOpus) return false; // Räknas inte in i de 29 svarsfrågorna
-        const ans = state.answers[q.id];
-        if (!ans) return false;
-        return q.fields.some((f) => {
-          if (f.type === "checkbox") return false;
-          const v = ans[f.key];
-          return typeof v === "string" && v.trim().length > 0;
+        if (q.isSpecialOpus) return false;
+        const ansObj = state.answers[q.id];
+        if (!ansObj) return false;
+
+        return q.fields.some(function (f) {
+          const val = ansObj[f.key];
+          if (f.type === "checkbox") return Boolean(val);
+          return typeof val === "string" && val.trim().length > 0;
         });
+      }
+
+      function updateCardAnsweredState(qId) {
+        const q = QUESTIONS.find(function (item) { return item.id === qId; });
+        if (!q || q.isSpecialOpus) return;
+        const card = document.getElementById("qcard-" + qId);
+        if (!card) return;
+        card.classList.toggle("answered", isQuestionAnswered(q));
+      }
+
+      function updateProgress() {
+        let count = 0;
+        QUESTIONS.forEach(function (q) {
+          if (isQuestionAnswered(q)) count += 1;
+        });
+        const pct = Math.round((count / TOTAL_ANSWERABLE) * 100);
+
+        const textEl = document.getElementById("progressText");
+        const pctEl = document.getElementById("progressPercent");
+        const fillEl = document.getElementById("progressFill");
+        const pillEl = document.getElementById("overviewCountPill");
+
+        if (textEl) textEl.textContent = count + " / " + TOTAL_ANSWERABLE + " frågor besvarade";
+        if (pctEl) pctEl.textContent = pct + "%";
+        if (fillEl) fillEl.style.width = pct + "%";
+        if (pillEl) pillEl.textContent = count + " / " + TOTAL_ANSWERABLE;
+      }
+
+      /* =========================================================
+         DUBLETTKONTROLL FÖR FRÅGA 22 (RIKSDAGSPARTIER)
+         ========================================================= */
+      function updatePartyDropdowns() {
+        const selects = document.querySelectorAll('select[data-qid="22"]');
+        if (!selects.length) return;
+
+        const counts = {};
+        selects.forEach(function (sel) {
+          if (sel.value) {
+            counts[sel.value] = (counts[sel.value] || 0) + 1;
+          }
+        });
+
+        let hasDuplicate = false;
+        selects.forEach(function (sel) {
+          const isDup = Boolean(sel.value) && counts[sel.value] > 1;
+          sel.classList.toggle("duplicate", isDup);
+          if (isDup) hasDuplicate = true;
+        });
+
+        const warningEl = document.getElementById("q22DupWarning");
+        if (warningEl) {
+          warningEl.classList.toggle("show", hasDuplicate);
+        }
       }
 
       /* =========================================================
          RENDERING AV FRÅGEKORT
          ========================================================= */
-      function renderStageQuestions(stageNum, containerId) {
-        const container = document.getElementById(containerId);
-        container.innerHTML = "";
+      function renderQuestionCard(q) {
+        const answeredClass = isQuestionAnswered(q) ? " answered" : "";
+        const opusClass = q.isSpecialOpus ? " special-opus" : "";
+        const badgeClass = q.badgeType ? " " + q.badgeType : "";
 
-        const stageQs = QUESTIONS.filter((q) => q.stage === stageNum);
-        stageQs.forEach((q) => {
-          const card = document.createElement("article");
-          card.className = "q-card" + (q.isSpecialOpus ? " special-opus" : "");
-          card.id = "q-card-" + q.id;
-          if (isQuestionAnswered(q)) card.classList.add("answered");
+        let fieldsHtml = "";
 
-          const ans = state.answers[q.id] || {};
-          let fieldsHtml = "";
+        if (q.isSpecialOpus) {
+          fieldsHtml =
+            '<p class="opus-rules">Dryckeslek – OPUS! Det lag som avslutar med en tärning får antingen:</p>' +
+            '<div class="opus-options">' +
+              '<div class="opus-pill">Ta en shot</div>' +
+              '<div class="opus-pill">Tre minuspoäng</div>' +
+            '</div>';
+        } else if (q.isPartyRank) {
+          const rowsHtml = q.fields.map(function (f, idx) {
+            const currentVal = getAnswer(q.id, f.key);
+            const optionsHtml =
+              '<option value="">– Välj parti –</option>' +
+              PARTIES.map(function (p) {
+                const selected = currentVal === p.code ? " selected" : "";
+                return '<option value="' + escapeHtml(p.code) + '"' + selected + '>' + escapeHtml(p.label) + '</option>';
+              }).join("");
+
+            return (
+              '<div class="rank-row">' +
+                '<div class="rank-num">' + (idx + 1) + '</div>' +
+                '<select class="select-input" data-qid="' + q.id + '" data-key="' + f.key + '" aria-label="Plats ' + (idx + 1) + '">' +
+                  optionsHtml +
+                '</select>' +
+              '</div>'
+            );
+          }).join("");
+
+          fieldsHtml =
+            '<div class="rank-grid">' + rowsHtml + '</div>' +
+            '<div class="dup-warning" id="q22DupWarning">Obs! Ni har valt samma parti mer än en gång. Rätta rödmarkerade fält.</div>';
+        } else {
+          fieldsHtml = q.fields.map(function (f) {
+            const inputId = "q" + q.id + "_" + f.key;
+            const currentVal = getAnswer(q.id, f.key);
+
+            if (f.type === "checkbox") {
+              const checkedAttr = currentVal ? " checked" : "";
+              return (
+                '<label class="check-row" for="' + inputId + '">' +
+                  '<input type="checkbox" id="' + inputId + '" data-qid="' + q.id + '" data-key="' + f.key + '"' + checkedAttr + ' />' +
+                  '<span>' + escapeHtml(f.label) + '</span>' +
+                '</label>'
+              );
+            }
+
+            if (f.type === "textarea") {
+              return (
+                '<div class="field-group">' +
+                  '<label class="field-label" for="' + inputId + '">' + escapeHtml(f.label) + '</label>' +
+                  '<textarea id="' + inputId + '" class="textarea-input" data-qid="' + q.id + '" data-key="' + f.key + '" placeholder="Skriv er förklaring...">' + escapeHtml(currentVal) + '</textarea>' +
+                '</div>'
+              );
+            }
+
+            const modeAttr = f.inputmode ? ' inputmode="' + f.inputmode + '"' : "";
+            return (
+              '<div class="field-group">' +
+                '<label class="field-label" for="' + inputId + '">' + escapeHtml(f.label) + '</label>' +
+                '<input type="text" id="' + inputId + '" class="text-input" data-qid="' + q.id + '" data-key="' + f.key + '" value="' + escapeHtml(currentVal) + '" placeholder="Skriv ert svar..." autocomplete="off"' + modeAttr + ' />' +
+              '</div>'
+            );
+          }).join("");
+        }
+
+        const descHtml = q.desc ? '<p class="q-desc">' + escapeHtml(q.desc) + '</p>' : "";
+
+        return (
+          '<article class="q-card' + answeredClass + opusClass + '" id="qcard-' + q.id + '">' +
+            '<div class="q-header">' +
+              '<div class="q-num-group">' +
+                '<span class="q-num">Fråga ' + q.id + '</span>' +
+                '<span class="q-badge' + badgeClass + '">' + escapeHtml(q.badge) + '</span>' +
+              '</div>' +
+              '<span class="q-points">' + escapeHtml(q.pointsText) + '</span>' +
+            '</div>' +
+            '<h3 class="q-title">' + escapeHtml(q.title) + '</h3>' +
+            descHtml +
+            fieldsHtml +
+          '</article>'
+        );
+      }
+
+      function renderAllStages() {
+        STAGES.forEach(function (stageObj) {
+          const container = document.getElementById("stage" + stageObj.id + "Questions");
+          if (!container) return;
+          const stageQuestions = QUESTIONS.filter(function (q) {
+            return q.stage === stageObj.id;
+          });
+          container.innerHTML = stageQuestions.map(renderQuestionCard).join("");
+        });
+        updatePartyDropdowns();
+        renderAllSummaries();
+      }
+
+      /* =========================================================
+         RENDERING AV SAMMANSTÄLLNING & RÄTTNING PER ETAPP
+         ========================================================= */
+      function renderStageSummary(stageId) {
+        const container = document.getElementById("stage" + stageId + "Summary");
+        if (!container) return;
+
+        const stageObj = STAGES.find(function (s) { return s.id === stageId; });
+        const stageQuestions = QUESTIONS.filter(function (q) { return q.stage === stageId; });
+        const stageScore = getStageScore(stageId);
+
+        const questionsHtml = stageQuestions.map(function (q) {
+          const qScore = getQuestionScore(q);
 
           if (q.isSpecialOpus) {
-            fieldsHtml = `
-              <p style="margin: 0; font-size: 15px; color: var(--text); font-weight: 700; line-height: 1.45;">
-                Dryckeslek – OPUS! Lägg ner mobilen, höj glasen och lyssna på musiken.
-              </p>
-            `;
-          } else if (q.isPartyRank) {
-            fieldsHtml += `<div class="rank-grid">`;
-            q.fields.forEach((f, idx) => {
-              const currentVal = ans[f.key] || "";
-              fieldsHtml += `
-                <div class="rank-row">
-                  <div class="rank-num">${idx + 1}</div>
-                  <select class="select-input party-select" data-q="${q.id}" data-key="${f.key}" aria-label="${f.label}">
-                    <option value="">— Välj parti (${escapeHtml(f.label)}) —</option>
-                    ${PARTIES.map((p) => `<option value="${p}" ${currentVal === p ? "selected" : ""}>${p}</option>`).join("")}
-                  </select>
-                </div>
-              `;
-            });
-            fieldsHtml += `</div><div class="dup-warning" id="partyDupWarning"></div>`;
-          } else {
-            q.fields.forEach((f) => {
-              const val = ans[f.key] || "";
-              if (f.type === "checkbox") {
-                fieldsHtml += `
-                  <label class="check-row">
-                    <input type="checkbox" data-q="${q.id}" data-key="${f.key}" ${ans[f.key] ? "checked" : ""} />
-                    <span>${escapeHtml(f.label)}</span>
-                  </label>
-                `;
-              } else if (f.type === "textarea") {
-                fieldsHtml += `
-                  <div class="field-group">
-                    <label class="field-label" for="q${q.id}_${f.key}">${escapeHtml(f.label)}</label>
-                    <textarea id="q${q.id}_${f.key}" class="textarea-input" data-q="${q.id}" data-key="${f.key}" placeholder="Skriv ert svar här...">${escapeHtml(val)}</textarea>
-                  </div>
-                `;
-              } else {
-                const modeAttr = f.inputmode ? `inputmode="${f.inputmode}"` : "";
-                fieldsHtml += `
-                  <div class="field-group">
-                    <label class="field-label" for="q${q.id}_${f.key}">${escapeHtml(f.label)}</label>
-                    <input type="text" id="q${q.id}_${f.key}" class="text-input" ${modeAttr} data-q="${q.id}" data-key="${f.key}" value="${escapeHtml(val)}" placeholder="Skriv svar..." autocomplete="off" />
-                  </div>
-                `;
-              }
-            });
+            const opusStatus = getGrade(q.id, "opus");
+            const ptsClass = opusStatus === "penalty" ? " neg-pts" : "";
+            const ptsLabel = opusStatus === "penalty" ? "−3 p" : (opusStatus === "safe" ? "0 p" : "Ej vald");
+
+            return (
+              '<div class="summary-q">' +
+                '<div class="summary-q-head">' +
+                  '<div class="summary-q-title">' +
+                    '<span class="summary-q-num">' + q.id + '</span>' +
+                    '<span>' + escapeHtml(q.title) + ' (Dryckeslek)</span>' +
+                  '</div>' +
+                  '<span class="summary-q-pts' + ptsClass + '">' + ptsLabel + '</span>' +
+                '</div>' +
+                '<div class="opus-grade-row">' +
+                  '<button type="button" class="grade-btn' + (opusStatus === "safe" ? " active-correct" : "") + '" data-grade-qid="' + q.id + '" data-grade-key="opus" data-grade-val="safe">✓ Klarade / Shot (0 p)</button>' +
+                  '<button type="button" class="grade-btn' + (opusStatus === "penalty" ? " active-wrong" : "") + '" data-grade-qid="' + q.id + '" data-grade-key="opus" data-grade-val="penalty">✗ Tärning (−3 p)</button>' +
+                '</div>' +
+              '</div>'
+            );
           }
 
-          const descHtml = q.desc ? `<p class="q-desc">${escapeHtml(q.desc)}</p>` : "";
+          const qPtsClass = qScore.earned > 0 ? " has-pts" : "";
+          const qPtsText = formatPts(qScore.earned) + " / " + formatPts(qScore.max) + " p";
 
-          card.innerHTML = `
-            <div class="q-header">
-              <div class="q-num-group">
-                <span class="q-num">Fråga ${q.id}</span>
-                <span class="q-badge ${q.badgeType}">${escapeHtml(q.badge)}</span>
-              </div>
-              <span class="q-points">${escapeHtml(q.pointsText)}</span>
-            </div>
-            <h3 class="q-title">${escapeHtml(q.title)}</h3>
-            ${descHtml}
-            ${fieldsHtml}
-          `;
+          const itemsHtml = q.gradeItems.map(function (item) {
+            const status = getGrade(q.id, item.key);
+            const ansText = getGradeItemAnswerText(q, item);
+            const isEmpty = !ansText;
+            const itemStateClass = status === "correct" ? " is-correct" : (status === "wrong" ? " is-wrong" : "");
+            const ptsTag = "(+" + formatPts(item.pts) + (item.isBonus ? " bonusp" : " p") + ")";
 
-          container.appendChild(card);
-        });
+            return (
+              '<div class="summary-item' + itemStateClass + '">' +
+                '<div class="summary-item-info">' +
+                  '<div class="summary-item-label">' +
+                    escapeHtml(item.label) +
+                    '<span class="summary-item-pts-tag">' + ptsTag + '</span>' +
+                  '</div>' +
+                  '<div class="summary-item-ans' + (isEmpty ? " empty" : "") + '">' +
+                    escapeHtml(isEmpty ? "Inget svar" : ansText) +
+                  '</div>' +
+                '</div>' +
+                '<div class="grade-btns">' +
+                  '<button type="button" class="grade-btn' + (status === "correct" ? " active-correct" : "") + '" data-grade-qid="' + q.id + '" data-grade-key="' + item.key + '" data-grade-val="correct" aria-label="Rätt på ' + escapeHtml(item.label) + '">✓ Rätt</button>' +
+                  '<button type="button" class="grade-btn' + (status === "wrong" ? " active-wrong" : "") + '" data-grade-qid="' + q.id + '" data-grade-key="' + item.key + '" data-grade-val="wrong" aria-label="Fel på ' + escapeHtml(item.label) + '">✗ Fel</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+
+          return (
+            '<div class="summary-q">' +
+              '<div class="summary-q-head">' +
+                '<div class="summary-q-title">' +
+                  '<span class="summary-q-num">' + q.id + '</span>' +
+                  '<span>' + escapeHtml(q.title) + '</span>' +
+                '</div>' +
+                '<span class="summary-q-pts' + qPtsClass + '">' + qPtsText + '</span>' +
+              '</div>' +
+              itemsHtml +
+            '</div>'
+          );
+        }).join("");
+
+        container.innerHTML =
+          '<section class="stage-summary" aria-label="Sammanställning Etapp ' + stageId + '">' +
+            '<div class="summary-header">' +
+              '<div>' +
+                '<div class="summary-header-kicker">Sammanställning &amp; rättning</div>' +
+                '<h3>' + escapeHtml(stageObj ? stageObj.title : ("Etapp " + stageId)) + '</h3>' +
+                '<p class="summary-header-sub">Klicka i Rätt eller Fel på varje fråga när facit gås igenom.</p>' +
+              '</div>' +
+              '<div class="summary-score-badge">' +
+                '<strong>' + formatPts(stageScore.earned) + ' p</strong>' +
+                '<span>Etapp ' + stageId + '</span>' +
+              '</div>' +
+            '</div>' +
+            questionsHtml +
+            '<div class="summary-stage-footer">' +
+              '<div>' +
+                '<div class="summary-stage-footer-label">Poäng Etapp ' + stageId + '</div>' +
+                '<div class="summary-stage-footer-sub">' + stageScore.gradedCount + ' av ' + stageScore.totalItems + ' delmoment rättade</div>' +
+              '</div>' +
+              '<div class="summary-stage-footer-pts">' + formatPts(stageScore.earned) + ' / ' + formatPts(stageScore.max) + ' p</div>' +
+            '</div>' +
+          '</section>';
+      }
+
+      function renderTotalScoreCard(containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        const total = getTotalScore();
+        const teamLabel = state.teamName.trim() || "Ert lag";
+
+        container.innerHTML =
+          '<section class="final-total-card" aria-label="Totalpoäng efter alla etapper">' +
+            '<div class="final-total-kicker">Slutresultat · Alla tre etapper</div>' +
+            '<div class="final-total-head">' +
+              '<h3>Totalpoäng</h3>' +
+              '<span class="final-total-team">' + escapeHtml(teamLabel) + '</span>' +
+            '</div>' +
+            '<div class="final-stages-grid">' +
+              '<div class="final-stage-box"><span>Etapp 1</span><strong>' + formatPts(total.s1.earned) + ' p</strong></div>' +
+              '<div class="final-stage-box"><span>Etapp 2</span><strong>' + formatPts(total.s2.earned) + ' p</strong></div>' +
+              '<div class="final-stage-box"><span>Etapp 3</span><strong>' + formatPts(total.s3.earned) + ' p</strong></div>' +
+            '</div>' +
+            '<div class="final-grand-row">' +
+              '<div>' +
+                '<div class="final-grand-label">Total poäng</div>' +
+                '<div class="final-grand-meta">' + total.gradedCount + ' av ' + total.totalItems + ' delmoment rättade (max ' + formatPts(total.max) + ' p)</div>' +
+              '</div>' +
+              '<div class="final-grand-score">' + formatPts(total.earned) + ' p</div>' +
+            '</div>' +
+          '</section>';
+      }
+
+      function renderAllSummaries() {
+        renderStageSummary(1);
+        renderStageSummary(2);
+        renderStageSummary(3);
+        renderTotalScoreCard("stage3TotalScore");
+        renderTotalScoreCard("overviewTotalScore");
       }
 
       /* =========================================================
-         DUBLETTKONTROLL FÖR PARTIERNA (FRÅGA 22)
+         ÖVERSIKT / SVARSMATRIS & KOPIERING
          ========================================================= */
-      function updatePartyDropdowns() {
-        const selects = Array.from(document.querySelectorAll(".party-select"));
-        const counts = {};
-
-        selects.forEach((sel) => {
-          const val = sel.value;
-          if (val) {
-            counts[val] = (counts[val] || 0) + 1;
-          }
-        });
-
-        const duplicates = [];
-        selects.forEach((sel) => {
-          const val = sel.value;
-          const isDup = Boolean(val && counts[val] > 1);
-          sel.classList.toggle("duplicate", isDup);
-          if (isDup && !duplicates.includes(val)) {
-            duplicates.push(val);
-          }
-        });
-
-        const warningEl = document.getElementById("partyDupWarning");
-        if (warningEl) {
-          if (duplicates.length > 0) {
-            warningEl.textContent = "Obs! Samma parti är valt mer än en gång: " + duplicates.join(", ") + ".";
-            warningEl.classList.add("show");
-          } else {
-            warningEl.textContent = "";
-            warningEl.classList.remove("show");
-          }
-        }
-      }
-
-      /* =========================================================
-         UPPDATERING AV FRAMSTEG & ÖVERSIKTSMATRIS
-         ========================================================= */
-      function updateProgress() {
-        const answeredCount = QUESTIONS.filter(isQuestionAnswered).length;
-        const pct = Math.round((answeredCount / 29) * 100);
-
-        document.getElementById("progressText").textContent = `${answeredCount} / 29 frågor besvarade`;
-        document.getElementById("progressPercent").textContent = `${pct}%`;
-        document.getElementById("progressFill").style.width = `${pct}%`;
-
-        document.getElementById("overviewTeamLabel").textContent = state.teamName.trim() || "Lagnamn ej angivet";
-        document.getElementById("overviewMembersLabel").textContent = state.teamMembers.trim() || "Fyll i lagnamn & deltagare högst upp";
-        document.getElementById("overviewCountPill").textContent = `${answeredCount} / 29`;
-      }
-
-      function getFormattedAnswerForQuestion(q) {
-        const ans = state.answers[q.id] || {};
+      function formatQuestionAnswer(q) {
         if (q.isSpecialOpus) {
-          return "Dryckeslek – OPUS";
+          const opusStatus = getGrade(q.id, "opus");
+          if (opusStatus === "penalty") return "Dryckeslek OPUS – Tre minuspoäng (−3 p)";
+          if (opusStatus === "safe") return "Dryckeslek OPUS – Klarade sig / Tog en shot (0 p)";
+          return "Dryckeslek (OPUS – shot eller 3 minuspoäng)";
         }
+
         if (q.isPartyRank) {
-          const list = q.fields.map((f, i) => ans[f.key] ? `${i + 1}. ${ans[f.key]}` : null).filter(Boolean);
-          return list.length ? list.join(" · ") : "";
+          const picks = q.fields.map(function (f, idx) {
+            const val = getAnswer(q.id, f.key);
+            return (idx + 1) + ". " + (val || "–");
+          });
+          const hasAny = q.fields.some(function (f) { return Boolean(getAnswer(q.id, f.key)); });
+          return hasAny ? picks.join(" · ") : "";
         }
+
         const parts = [];
-        q.fields.forEach((f) => {
+        q.fields.forEach(function (f) {
+          const val = getAnswer(q.id, f.key);
           if (f.type === "checkbox") {
-            if (ans[f.key]) parts.push("Bonus: Vi kan dansen!");
-          } else {
-            const v = (ans[f.key] || "").trim();
-            if (v) parts.push(v);
+            if (val) parts.push("✓ Bonus: Kan dansen");
+          } else if (typeof val === "string" && val.trim().length > 0) {
+            if (q.fields.length === 1) {
+              parts.push(val.trim());
+            } else {
+              parts.push(val.trim());
+            }
           }
         });
         return parts.join(" · ");
       }
 
-      function renderOverviewMatrix() {
+      function renderOverview() {
+        const teamEl = document.getElementById("overviewTeamLabel");
+        const membersEl = document.getElementById("overviewMembersLabel");
         const container = document.getElementById("matrixContainer");
-        container.innerHTML = "";
 
-        const stageTitles = {
-          1: "Etapp 1 · Vinter, Vår & Mello-yra (1–10)",
-          2: "Etapp 2 · Sommar, VM-feber & Pop-nostalgi (11–20)",
-          3: "Etapp 3 · Höst, Valdrama & Årets Snackisar (21–30)"
-        };
+        if (teamEl) {
+          teamEl.textContent = state.teamName.trim() || "Lagnamn ej angivet";
+        }
+        if (membersEl) {
+          membersEl.textContent = state.teamMembers.trim() || "Fyll i lagnamn & deltagare högst upp";
+        }
 
-        [1, 2, 3].forEach((stageNum) => {
-          const card = document.createElement("div");
-          card.className = "matrix-card";
+        renderTotalScoreCard("overviewTotalScore");
 
-          let html = `<div class="matrix-stage-head">${stageTitles[stageNum]}</div>`;
-          QUESTIONS.filter((q) => q.stage === stageNum).forEach((q) => {
-            const formatted = getFormattedAnswerForQuestion(q);
+        if (!container) return;
 
-            html += `
-              <div class="matrix-row" data-jump-stage="stage${stageNum}" data-jump-q="${q.id}">
-                <div class="matrix-num">${q.id}</div>
-                <div>
-                  <div class="matrix-qtitle">${escapeHtml(q.title)}</div>
-                  <div class="matrix-ans ${formatted ? "" : "empty"}">${formatted ? escapeHtml(formatted) : "Inget svar ännu"}</div>
-                </div>
-              </div>
-            `;
+        container.innerHTML = STAGES.map(function (stageObj) {
+          const stageQuestions = QUESTIONS.filter(function (q) {
+            return q.stage === stageObj.id;
           });
+          const stageScore = getStageScore(stageObj.id);
 
-          card.innerHTML = html;
-          container.appendChild(card);
-        });
+          const rowsHtml = stageQuestions.map(function (q) {
+            const formatted = formatQuestionAnswer(q);
+            const isEmpty = !formatted;
+            const ansClass = isEmpty ? " empty" : "";
+            const ansText = isEmpty ? "Inget svar ännu" : formatted;
+
+            const qScore = getQuestionScore(q);
+            let ptsLabel = "Ej rättad";
+            let ptsClass = "";
+            if (qScore.gradedCount > 0) {
+              ptsLabel = q.isSpecialOpus
+                ? (formatPts(qScore.earned) + " p")
+                : (formatPts(qScore.earned) + " / " + formatPts(qScore.max) + " p");
+              if (qScore.earned > 0) ptsClass = " has-pts";
+              else if (qScore.earned < 0) ptsClass = " neg-pts";
+            }
+
+            return (
+              '<div class="matrix-row" data-jump-stage="' + stageObj.tab + '" data-jump-qid="' + q.id + '">' +
+                '<div class="matrix-num">' + q.id + '</div>' +
+                '<div>' +
+                  '<div class="matrix-qtitle">' + escapeHtml(q.title) + '</div>' +
+                  '<div class="matrix-ans' + ansClass + '">' + escapeHtml(ansText) + '</div>' +
+                '</div>' +
+                '<div class="matrix-pts-pill' + ptsClass + '">' + ptsLabel + '</div>' +
+              '</div>'
+            );
+          }).join("");
+
+          return (
+            '<div class="matrix-card">' +
+              '<div class="matrix-stage-head">' + escapeHtml(stageObj.title) + ' · ' + formatPts(stageScore.earned) + ' / ' + formatPts(stageScore.max) + ' p</div>' +
+              rowsHtml +
+            '</div>'
+          );
+        }).join("");
       }
 
-      /* =========================================================
-         FLIKBYTE
-         ========================================================= */
-      function setActiveTab(tabId, scrollToTop) {
-        state.activeTab = tabId;
-        document.querySelectorAll(".tab-btn").forEach((btn) => {
-          const isMatch = btn.dataset.tab === tabId;
-          btn.classList.toggle("active", isMatch);
-          btn.setAttribute("aria-selected", String(isMatch));
-        });
-
-        document.querySelectorAll(".stage-panel").forEach((panel) => {
-          panel.classList.toggle("active", panel.id === tabId);
-        });
-
-        if (tabId === "overview") {
-          renderOverviewMatrix();
-        }
-
-        saveState();
-        if (scrollToTop) {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      }
-
-      /* =========================================================
-         KOPIERA ALLA SVAR TILL URKLIPP
-         ========================================================= */
-      function buildCopyText() {
+      function buildClipboardText() {
         const lines = [];
+        const total = getTotalScore();
         lines.push("DET STORA NYÅRSQUIZET 2026");
-        lines.push(`Lag: ${state.teamName.trim() || "(Ej angivet)"}`);
+        lines.push("Lag: " + (state.teamName.trim() || "(Ej angivet)"));
         if (state.teamMembers.trim()) {
-          lines.push(`Deltagare: ${state.teamMembers.trim()}`);
+          lines.push("Deltagare: " + state.teamMembers.trim());
         }
+        lines.push("Totalpoäng: " + formatPts(total.earned) + " p (E1: " + formatPts(total.s1.earned) + " p · E2: " + formatPts(total.s2.earned) + " p · E3: " + formatPts(total.s3.earned) + " p)");
         lines.push("");
 
-        [1, 2, 3].forEach((stageNum) => {
-          lines.push(`--- ETAPP ${stageNum} ---`);
-          QUESTIONS.filter((q) => q.stage === stageNum).forEach((q) => {
-            const ansText = getFormattedAnswerForQuestion(q) || "—";
-            lines.push(`${q.id}. ${q.title}: ${ansText}`);
+        STAGES.forEach(function (stageObj) {
+          const stageScore = getStageScore(stageObj.id);
+          lines.push("=== " + stageObj.title.toUpperCase() + " (" + formatPts(stageScore.earned) + " p) ===");
+          QUESTIONS.filter(function (q) { return q.stage === stageObj.id; }).forEach(function (q) {
+            const ans = formatQuestionAnswer(q) || "–";
+            const qScore = getQuestionScore(q);
+            const ptsSuffix = qScore.gradedCount > 0 ? (" [" + formatPts(qScore.earned) + " p]") : "";
+            lines.push(q.id + ". " + q.title + ": " + ans + ptsSuffix);
           });
           lines.push("");
         });
@@ -1528,152 +2398,247 @@
       }
 
       function copyAllAnswers() {
-        const text = buildCopyText();
+        const text = buildClipboardText();
         const btn = document.getElementById("copyBtn");
-        let copied = false;
 
+        function showCopiedFeedback() {
+          if (!btn) return;
+          btn.classList.add("copied");
+          btn.textContent = "Kopierat till urklipp! ✓";
+          window.setTimeout(function () {
+            btn.classList.remove("copied");
+            btn.textContent = "Kopiera alla svar";
+          }, 2200);
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(showCopiedFeedback).catch(function () {
+            fallbackCopy(text, showCopiedFeedback);
+          });
+        } else {
+          fallbackCopy(text, showCopiedFeedback);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
         try {
           const ta = document.createElement("textarea");
           ta.value = text;
           ta.setAttribute("readonly", "");
           ta.style.position = "fixed";
-          ta.style.left = "-9999px";
+          ta.style.top = "-9999px";
           document.body.appendChild(ta);
           ta.select();
-          ta.setSelectionRange(0, ta.value.length);
-          copied = document.execCommand("copy");
+          ta.setSelectionRange(0, text.length);
+          document.execCommand("copy");
           document.body.removeChild(ta);
+          onSuccess();
         } catch (err) {
-          copied = false;
-        }
-
-        if (copied) {
-          btn.textContent = "Kopierat! ✓";
-          btn.classList.add("copied");
-          setTimeout(() => {
-            btn.textContent = "Kopiera alla svar";
-            btn.classList.remove("copied");
-          }, 2000);
+          // Ignorera om enheten blockerar kopiering
         }
       }
 
       /* =========================================================
-         EVENT LISTENERS & INITIERING
+         FLIKNAVIGERING
          ========================================================= */
-      function init() {
-        renderStageQuestions(1, "stage1Questions");
-        renderStageQuestions(2, "stage2Questions");
-        renderStageQuestions(3, "stage3Questions");
+      function switchTab(tabId, scrollToTop) {
+        const validTabs = ["stage1", "stage2", "stage3", "overview"];
+        const targetTab = validTabs.indexOf(tabId) !== -1 ? tabId : "stage1";
 
-        // Återställ header-fält
-        const teamNameEl = document.getElementById("teamName");
-        const teamMembersEl = document.getElementById("teamMembers");
-        teamNameEl.value = state.teamName || "";
-        teamMembersEl.value = state.teamMembers || "";
+        state.activeTab = targetTab;
+        saveState();
 
-        teamNameEl.addEventListener("input", () => {
-          state.teamName = teamNameEl.value;
-          updateProgress();
-          saveState();
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          const isActive = btn.getAttribute("data-tab") === targetTab;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
         });
 
-        teamMembersEl.addEventListener("input", () => {
-          state.teamMembers = teamMembersEl.value;
-          updateProgress();
-          saveState();
+        document.querySelectorAll(".stage-panel").forEach(function (panel) {
+          panel.classList.toggle("active", panel.id === targetTab);
         });
 
-        // Delegerad lyssnare för alla svarsfält
-        document.querySelector(".main-content").addEventListener("input", handleFieldChange);
-        document.querySelector(".main-content").addEventListener("change", handleFieldChange);
-
-        function handleFieldChange(e) {
-          const el = e.target;
-          const qId = el.dataset.q;
-          const key = el.dataset.key;
-          if (!qId || !key) return;
-
-          if (!state.answers[qId]) state.answers[qId] = {};
-          state.answers[qId][key] = el.type === "checkbox" ? el.checked : el.value;
-
-          const qObj = QUESTIONS.find((q) => String(q.id) === String(qId));
-          const card = document.getElementById("q-card-" + qId);
-          if (qObj && card) {
-            card.classList.toggle("answered", isQuestionAnswered(qObj));
-          }
-
-          if (el.classList.contains("party-select")) {
-            updatePartyDropdowns();
-          }
-
-          updateProgress();
-          saveState();
+        if (targetTab === "overview") {
+          renderOverview();
         }
 
-        // Delegerad lyssnare för etapp-knappar & hopp från svarsmatris
-        document.querySelector(".main-content").addEventListener("click", (e) => {
-          const gotoBtn = e.target.closest("[data-goto]");
-          if (gotoBtn) {
-            setActiveTab(gotoBtn.dataset.goto, true);
-            return;
-          }
-
-          const jumpRow = e.target.closest("[data-jump-q]");
-          if (jumpRow) {
-            const targetStage = jumpRow.dataset.jumpStage;
-            const targetQ = jumpRow.dataset.jumpQ;
-            setActiveTab(targetStage, false);
-            const card = document.getElementById("q-card-" + targetQ);
-            if (card) {
-              setTimeout(() => {
-                card.scrollIntoView({ behavior: "smooth", block: "center" });
-              }, 60);
-            }
-          }
-        });
-
-        // Flikknappar
-        document.querySelectorAll(".tab-btn").forEach((btn) => {
-          btn.addEventListener("click", () => setActiveTab(btn.dataset.tab, true));
-        });
-
-        // Kopiera alla svar
-        document.getElementById("copyBtn").addEventListener("click", copyAllAnswers);
-
-        // Rensa alla svar (modal)
-        const modal = document.getElementById("clearModal");
-        document.getElementById("clearBtn").addEventListener("click", () => {
-          modal.classList.add("open");
-        });
-        document.getElementById("cancelClearBtn").addEventListener("click", () => {
-          modal.classList.remove("open");
-        });
-        modal.addEventListener("click", (e) => {
-          if (e.target === modal) modal.classList.remove("open");
-        });
-        document.getElementById("confirmClearBtn").addEventListener("click", () => {
-          state = createEmptyState();
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-          } catch (err) {}
-          modal.classList.remove("open");
-          teamNameEl.value = "";
-          teamMembersEl.value = "";
-          renderStageQuestions(1, "stage1Questions");
-          renderStageQuestions(2, "stage2Questions");
-          renderStageQuestions(3, "stage3Questions");
-          updatePartyDropdowns();
-          updateProgress();
-          setActiveTab("stage1", true);
-        });
-
-        // Initial uppdatering
-        updatePartyDropdowns();
-        updateProgress();
-        setActiveTab(state.activeTab || "stage1", false);
+        if (scrollToTop) {
+          const navEl = document.querySelector(".sticky-bar");
+          const topPos = navEl ? navEl.offsetTop : 0;
+          window.scrollTo({ top: topPos, behavior: "smooth" });
+        }
       }
 
-      window.addEventListener("DOMContentLoaded", init);
+      /* =========================================================
+         EVENT-LYSSNARE & INITIERING
+         ========================================================= */
+      function bindEvents() {
+        const teamNameInput = document.getElementById("teamName");
+        const teamMembersInput = document.getElementById("teamMembers");
+
+        if (teamNameInput) {
+          teamNameInput.value = state.teamName;
+          teamNameInput.addEventListener("input", function (e) {
+            state.teamName = e.target.value;
+            saveState();
+            renderTotalScoreCard("stage3TotalScore");
+            if (state.activeTab === "overview") renderOverview();
+          });
+        }
+
+        if (teamMembersInput) {
+          teamMembersInput.value = state.teamMembers;
+          teamMembersInput.addEventListener("input", function (e) {
+            state.teamMembers = e.target.value;
+            saveState();
+            if (state.activeTab === "overview") renderOverview();
+          });
+        }
+
+        // Flikknappar i toppmenyn
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            switchTab(btn.getAttribute("data-tab"), true);
+          });
+        });
+
+        // "Gå vidare till Etapp X"-knappar längst ned i varje etapp
+        document.querySelectorAll(".stage-nav-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            switchTab(btn.getAttribute("data-goto"), true);
+          });
+        });
+
+        // Delegerad lyssnare för alla frågefält (text, textarea, checkbox, select)
+        const mainEl = document.querySelector(".main-content");
+        if (mainEl) {
+          mainEl.addEventListener("input", handleFieldChange);
+          mainEl.addEventListener("change", handleFieldChange);
+
+          // Klick på Rätt/Fel-knappar i etappsammanställningen samt hopp från Svarsmatrisen
+          mainEl.addEventListener("click", function (e) {
+            const gradeBtn = e.target.closest(".grade-btn");
+            if (gradeBtn) {
+              const gQid = parseInt(gradeBtn.getAttribute("data-grade-qid"), 10);
+              const gKey = gradeBtn.getAttribute("data-grade-key");
+              const gVal = gradeBtn.getAttribute("data-grade-val");
+              if (!gQid || !gKey || !gVal) return;
+
+              setGrade(gQid, gKey, gVal);
+              const qObj = QUESTIONS.find(function (item) { return item.id === gQid; });
+              if (qObj) {
+                renderStageSummary(qObj.stage);
+              }
+              renderTotalScoreCard("stage3TotalScore");
+              renderTotalScoreCard("overviewTotalScore");
+              if (state.activeTab === "overview") renderOverview();
+              return;
+            }
+
+            const row = e.target.closest(".matrix-row");
+            if (!row) return;
+            const stageTab = row.getAttribute("data-jump-stage");
+            const qId = row.getAttribute("data-jump-qid");
+            if (!stageTab || !qId) return;
+
+            switchTab(stageTab, false);
+            window.setTimeout(function () {
+              const card = document.getElementById("qcard-" + qId);
+              if (card) {
+                card.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }, 60);
+          });
+        }
+
+        // Kopiera alla svar
+        const copyBtn = document.getElementById("copyBtn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", copyAllAnswers);
+        }
+
+        // Modal för att rensa alla svar
+        const clearBtn = document.getElementById("clearBtn");
+        const clearModal = document.getElementById("clearModal");
+        const cancelClearBtn = document.getElementById("cancelClearBtn");
+        const confirmClearBtn = document.getElementById("confirmClearBtn");
+
+        if (clearBtn && clearModal) {
+          clearBtn.addEventListener("click", function () {
+            clearModal.classList.add("open");
+          });
+        }
+
+        if (cancelClearBtn && clearModal) {
+          cancelClearBtn.addEventListener("click", function () {
+            clearModal.classList.remove("open");
+          });
+        }
+
+        if (clearModal) {
+          clearModal.addEventListener("click", function (e) {
+            if (e.target === clearModal) {
+              clearModal.classList.remove("open");
+            }
+          });
+        }
+
+        if (confirmClearBtn && clearModal) {
+          confirmClearBtn.addEventListener("click", function () {
+            state = {
+              teamName: "",
+              teamMembers: "",
+              activeTab: "stage1",
+              answers: {},
+              grades: {}
+            };
+            try {
+              window.localStorage.removeItem(STORAGE_KEY);
+            } catch (err) {
+              // Ignorera om localStorage blockeras
+            }
+            if (teamNameInput) teamNameInput.value = "";
+            if (teamMembersInput) teamMembersInput.value = "";
+            renderAllStages();
+            updateProgress();
+            renderOverview();
+            clearModal.classList.remove("open");
+            switchTab("stage1", true);
+          });
+        }
+      }
+
+      function handleFieldChange(e) {
+        const target = e.target;
+        const qIdRaw = target.getAttribute("data-qid");
+        const key = target.getAttribute("data-key");
+        if (!qIdRaw || !key) return;
+
+        const qId = parseInt(qIdRaw, 10);
+        const value = target.type === "checkbox" ? target.checked : target.value;
+
+        setAnswer(qId, key, value);
+        updateCardAnsweredState(qId);
+        updateProgress();
+
+        if (qId === 22) {
+          updatePartyDropdowns();
+        }
+
+        const qObj = QUESTIONS.find(function (item) { return item.id === qId; });
+        if (qObj) {
+          renderStageSummary(qObj.stage);
+        }
+      }
+
+      /* =========================================================
+         STARTA APPEN
+         ========================================================= */
+      loadState();
+      renderAllStages();
+      bindEvents();
+      updateProgress();
+      switchTab(state.activeTab, false);
     })();
   </script>
 </body>
